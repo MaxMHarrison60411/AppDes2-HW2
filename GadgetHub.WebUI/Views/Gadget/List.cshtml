@@ -1,0 +1,39 @@
+@model GadgetHub.WebUI.Models.GadgetListViewModel
+@using GadgetHub.WebUI.HtmlHelpers
+@{
+    ViewBag.Title         = "Gadget Catalog";
+    ViewBag.SelectedCategory = Model.CurrentCategory;
+}
+
+<!-- Page heading -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">
+            @(Model.CurrentCategory ?? "All Gadgets")
+        </h2>
+        <p class="text-muted small mb-0">
+            Showing page @Model.PagingInfo.CurrentPage of @Model.PagingInfo.TotalPages
+            &mdash; @Model.PagingInfo.TotalItems gadget(s)
+        </p>
+    </div>
+</div>
+
+<!-- Product grid -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 mb-4">
+    @foreach (var gadget in Model.Gadgets)
+    {
+        <div class="col">
+            @Html.Partial("ProductSummary", gadget)
+        </div>
+    }
+</div>
+
+<!-- Pagination -->
+<nav aria-label="Page navigation">
+    <div class="d-flex justify-content-center gap-2">
+        @Html.PageLinks(Model.PagingInfo, x => Url.Action("List", new {
+            page     = x,
+            category = Model.CurrentCategory
+        }))
+    </div>
+</nav>
